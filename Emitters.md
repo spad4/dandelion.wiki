@@ -31,7 +31,7 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
 ```json
 {
     "radius": number or chunk, in pixels | default 16
-    "distribution": random|even | defaultrandom,
+    "distribution": random|even | default random
     "outline": boolean | default false
     "rotation": number or chunk, in radians | default 0,
     "motion": number | default 0
