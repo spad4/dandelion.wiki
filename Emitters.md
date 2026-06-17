@@ -1,4 +1,4 @@
-Emitters can spawn groups of particles over time in a variety of shapes. Emitters can reference one another; an emitter can be used to spawn more emitters.
+Emitters can spawn groups of particles over time in a variety of shapes. Emitters can reference one another; an emitter can be used to spawn more emitters. Add new emitters in `data/dandelion/emitters.json`
 
 ## Cheat Sheets
 ### Emitter
