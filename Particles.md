@@ -1,4 +1,5 @@
 A particle is a single instance of a string, line, circle, or triangle.
+Add new particles in `data/dandelion/particles.json`
 
 ## Cheat Sheets
 ### Particle
