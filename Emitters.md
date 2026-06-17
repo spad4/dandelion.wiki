@@ -51,6 +51,7 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
 {
     "length": number or chunk, in pixels | default 16
     "thickness": number or chunk, in pixels | default 16
+    "distribution": random|even | default random
     "rotation": number or chunk, in radians | default 0
     "centered": boolean | default false
     "motion": number | default 0
