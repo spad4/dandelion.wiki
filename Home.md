@@ -6,7 +6,7 @@ Particles and emitters can be spawned by running `dandelion.<particle_name>`, wh
 > [!CAUTION]
 > Writing invalid JSON will cause Usagi to crash on startup. Make sure your IDE supports JSON!
 
-### What's in a chunk?
+## What's in a chunk?
 Dandelion allows some values to be replaced with chunks (i.e. an expression which must be evaluated). **Fields that allow chunks will be labeled in cheat sheets. Fields that do not allow chunks cannot receive chunks, and will throw an error if one is provided. A chunk **must** return the same value as the one the field expects.**
 Chunks run in the global environment; they only have access to global variables, not local ones. This means that libraries like `math` and `util` are available to use, but variables initialized using the `local` keyword will not be.
 
