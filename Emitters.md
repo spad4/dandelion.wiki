@@ -16,8 +16,9 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
 {
     "name": string, particle or emitter name | REQUIRED
     "count": number | REQUIRED
-    "frequency": number | REQUIRED
+    "frequency": number, in seconds | REQUIRED
     "shape": rectangle|line|circle | REQUIRED
+    "delay": number, in seconds | default 0
     "config": { | REQUIRED
         ...
     }
@@ -78,4 +79,67 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
 ```
 ### `fire_flower`
 ```json
+{
+    "name": "fire_flower",
+    "duration": 1,
+    "particles": [
+        {
+            "name": "flame",
+            "count": 5,
+            "frequency": 0.05,
+            "shape": "circle",
+            "config": {
+                "radius": "(self.age > 0.5 and (1 - self.age) or self.age) * 128",
+                "distribution": "'even'",
+                "outline": true,
+                "rotation": "self.age * 0.25"
+            }
+        }
+    ]
+}
+```
+### laser_emitter
+```json
+{
+    "name": "laser_emitter",
+    "duration": 4,
+    "particles": [
+        {
+            "name": "laser_center",
+            "count": 1,
+            "frequency": 99999
+        },
+        {
+            "name": "laser_line",
+            "count": 1,
+            "frequency": 99999
+        },
+        {
+            "name": "laser_circle",
+            "count": 25,
+            "frequency": 0.1,
+            "shape": "line",
+            "config": {
+                "length": 400,
+                "thickness": 4,
+                "motion": 128,
+                "direction": 0.75,
+                "rotation": "self.age * 0.125"
+            }
+        },
+        {
+            "name": "laser_triangle",
+            "count": 25,
+            "frequency": 0.1,
+            "shape": "line",
+            "config": {
+                "length": 400,
+                "thickness": 4,
+                "motion": 128,
+                "direction": 0.75,
+                "rotation": "self.age * 0.125"
+            }
+        }
+    ]
+}
 ```
