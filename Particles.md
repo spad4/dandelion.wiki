@@ -1,6 +1,5 @@
 # Particles
 A particle is a single instance of a string, line, circle, or triangle.
-The template for particles is as follows:
 
 ## Cheat Sheets
 ### Particle
