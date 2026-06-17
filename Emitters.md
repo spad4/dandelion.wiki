@@ -5,7 +5,7 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
 ```json
 {
     "name": string | REQUIRED
-    "duration": number | REQUIRED,
+    "duration": number | REQUIRED
     "particles": [
        ...
     ]
@@ -33,7 +33,7 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
     "radius": number or chunk, in pixels | default 16
     "distribution": random|even | default random
     "outline": boolean | default false
-    "rotation": number or chunk, in radians | default 0,
+    "rotation": number or chunk, in radians | default 0
     "motion": number | default 0
     "direction": number or chunk, in radians | default 0
 }
