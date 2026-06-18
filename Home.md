@@ -8,9 +8,9 @@ Particles and emitters can be spawned by running `dandelion.<particle_name>`, wh
 
 ## Default Functions
 ### `dandelion.Draw()`
-Placed in `_update`. Emits particles from emitters and draws particles.
+Placed in `_draw`. Emits particles from emitters and draws particles.
 ### `dandelion.Debug()`
-Placed in `_update`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
+Placed in `_draw`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
 ### `dandelion.Clear()`
 Run anywhere. Removes all emitters and particles.
 ## What's in a chunk?
