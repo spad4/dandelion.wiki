@@ -9,7 +9,7 @@ Add new particles in `data/dandelion/particles.json`
     "duration": number or chunk, in seconds | default 1
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
-    "color": color or chunk| default gfx.COLOR_TRUE_WHITE
+    "color": color or chunk | default gfx.COLOR_TRUE_WHITE
     "type": text|triangle|circle|line, REQUIRED
     "config": {
         ...
