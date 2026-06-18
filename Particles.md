@@ -6,10 +6,10 @@ Add new particles in `data/dandelion/particles.json`
 ```json
 {
     "name": string, REQUIRED
-    "duration": number, in seconds | REQUIRED
+    "duration": number or chunk, in seconds | default 1
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
-    "color": color or chunk| default 'COLOR_TRUE_WHITE'
+    "color": color or chunk| default gfx.COLOR_TRUE_WHITE
     "type": text|triangle|circle|line, REQUIRED
     "config": {
         ...
@@ -21,7 +21,9 @@ Add new particles in `data/dandelion/particles.json`
 {
     "text": string or chunk | default '.'
     "alpha": number or chunk, range 0-1 | default 1
-    "shadow": color or chunk | default 'COLOR_TRUE_WHITE'
+    "shadow": color or chunk | default nil
+    "rotation": number or chunk, in radians | default 0
+    "scale": number or chunk | default 1
 }
 ```
 ### Triangle Config
@@ -35,16 +37,25 @@ Add new particles in `data/dandelion/particles.json`
 ### Circle Config
 ```json
 {
-    "radius": number or chunk, in pixels | default 1,
+    "radius": number or chunk, in pixels | default 1
     "outline": number or chunk, in pixels | default nil
+}
+```
+### Rectangle Config
+```json
+{
+    "width": number or chunk, in pixels | default 16
+    "height": number or chunk, in pixels | default 16
+    "outline": number or chunk, in pixels | default nil
+    "rotation": number or chunk, in radians | default 0
 }
 ```
 ### Line Config
 ```json
 {
-    "length": number or chunk, in pixels | default 16,
-    "thickness": number or chunk, in pixels | default 1,
-    "rotation": number or chunk, in radians | default 0,
+    "length": number or chunk, in pixels | default 16
+    "thickness": number or chunk, in pixels | default 1
+    "rotation": number or chunk, in radians | default 0
     "centered": boolean | default false
 }
 ```
@@ -56,10 +67,10 @@ Add new particles in `data/dandelion/particles.json`
     "name": "text",
     "duration": 1,
     "type": "text",
-    "color": "'COLOR_GREEN'",
+    "color": "gfx.COLOR_GREEN",
     "config": {
         "text": "'TEXT'",
-        "shadow": "'COLOR_DARK_GREEN'",
+        "shadow": "gfx.COLOR_DARK_GREEN",
         "alpha": "1 - self.age / self.duration"
     }
 }
@@ -70,7 +81,7 @@ Add new particles in `data/dandelion/particles.json`
     "name": "circle",
     "duration": 1,
     "type": "circle",
-    "color": "'COLOR_GREEN'",
+    "color": "gfx.COLOR_GREEN",
     "config": {
         "radius": 10,
         "outline": 5
@@ -83,7 +94,7 @@ Add new particles in `data/dandelion/particles.json`
     "name": "triangle",
     "duration": 1,
     "type": "triangle",
-    "color": "'COLOR_GREEN'",
+    "color": "gfx.COLOR_GREEN",
     "config": {
         "size": 10,
         "rotation": "self.age",
@@ -97,7 +108,7 @@ Add new particles in `data/dandelion/particles.json`
     "name": "line",
     "duration": 1,
     "type": "line",
-    "color": "'COLOR_GREEN'",
+    "color": "gfx.COLOR_GREEN",
     "config": {
         "thickness": 2,
         "length": "64 * (1 - self.age / self.duration)",
@@ -111,7 +122,7 @@ Add new particles in `data/dandelion/particles.json`
 {
     "name": "flame",
     "duration": 0.6,
-    "color": "self.age > 0.25 and 'COLOR_RED' or self.age > 0.1 and 'COLOR_ORANGE' or 'COLOR_YELLOW'",
+    "color": "self.age > 0.25 and gfx.COLOR_RED or self.age > 0.1 and gfx.COLOR_ORANGE or gfx.COLOR_YELLOW",
     "dx": "self.age * -1 * (self.random_1 * 4 + 2)",
     "dy": "self.age * -10",
     "type": "triangle",
@@ -126,7 +137,7 @@ Add new particles in `data/dandelion/particles.json`
 {
     "name": "small_smoke",
     "duration": 1.5,
-    "color": "self.random_1 > 0.5 and 'COLOR_DARK_GRAY' or 'COLOR_BLACK'",
+    "color": "self.random_1 > 0.5 and gfx.COLOR_DARK_GRAY or gfx.COLOR_BLACK",
     "dx": "self.age * -1 * (self.random_1 * 4 + 2)",
     "dy": "self.age * -10",
     "type": "circle",
@@ -141,7 +152,7 @@ Add new particles in `data/dandelion/particles.json`
     "name": "rain",
     "duration": 4,
     "type": "line",
-    "color": "'COLOR_DARK_BLUE'",
+    "color": "gfx.COLOR_DARK_BLUE",
     "dx": "-100 + self.age * 50",
     "dy": "-400 + self.age * 300",
     "config": {
