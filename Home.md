@@ -6,6 +6,13 @@ Particles and emitters can be spawned by running `dandelion.<particle_name>`, wh
 > [!CAUTION]
 > Writing invalid JSON will cause Usagi to crash on startup. Make sure your IDE supports JSON!
 
+## Default Functions
+### `dandelion.Draw()`
+Placed in `_update`. Emits particles from emitters and draws particles.
+### `dandelion.Debug()`
+Placed in `_update`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
+### `dandelion.Clear()`
+Run anywhere. Removes all emitters and particles.
 ## What's in a chunk?
 Dandelion allows some values to be replaced with chunks (i.e. an expression which must be evaluated). **Fields that allow chunks will be labeled in cheat sheets. Fields that do not allow chunks cannot receive chunks, and will throw an error if one is provided. A chunk **must** return the same value as the one the field expects.**
 Chunks run in the global environment; they only have access to global variables, not local ones. This means that libraries like `math` and `util` are available to use, but variables initialized using the `local` keyword will not be.
