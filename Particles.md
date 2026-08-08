@@ -7,6 +7,7 @@ Add new particles in `data/dandelion/particles.json`
 {
     "name": string, REQUIRED
     "duration": number or chunk, in seconds | default 1
+    "group": string | default "none"
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
     "rotation": number or chunk, in radians | default 0
