@@ -62,7 +62,6 @@ These are available to every shape, regardless of type.
     "hollow": boolean | default false
 }
 ```
-```
 ### Line Config
 ```json
 {
@@ -80,3 +79,4 @@ These are available to every shape, regardless of type.
     "outline": number or chunk, in pixels | default nil
     "rotation": number or chunk, in radians | default 0
 }
+```
