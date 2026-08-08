@@ -68,8 +68,8 @@ Offsets the shapes's x position from the center of the particle. This is a compo
 
 Offsets the shapes's y position from the center of the particle. This is a component of the `{x, y}` vector that is rotated when `rotate_shapes` is `true`.
 
-#### `color`
-integer or chunk, color constant | default gfx.COLOR_TRUE_WHITE (1)`
+### `color`
+`integer or chunk, color constant | default gfx.COLOR_TRUE_WHITE (1)`
 
 Base color for the particle.
 
@@ -78,7 +78,7 @@ Base color for the particle.
 
 Alpha value for the particle.
 
-### `pixel`
+## `pixel`
 The `pixel` shape has no special fields.
 
 ## `text`
