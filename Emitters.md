@@ -1,4 +1,7 @@
-Emitters can spawn groups of particles over time in a variety of shapes. Emitters can reference one another; an emitter can be used to spawn more emitters. Add new emitters in `data/dandelion/emitters.json`
+Emitters can spawn groups of particles over time in a variety of shapes. Emitters can reference one another; an emitter can be used to spawn more emitters. 
+The configuration for each emitter shape is placed alongside the `type` field. See [examples](https://github.com/spad4/dandelion/wiki/Emitters/_edit#examples-emittersjson).
+
+Add new emitters in `data/dandelion/emitters.json`
 
 ## Cheat Sheets
 ### Emitter
@@ -13,7 +16,7 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
     ]
 }
 ```
-### Emitted Particle
+### Emitted Particle (one object in `particles` array)
 ```json
 {
     "name": string, particle or emitter name | REQUIRED
@@ -21,17 +24,15 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
     "frequency": number, in seconds | default 1
     "shape": rectangle|line|circle | REQUIRED
     "delay": number, in seconds | default 0
-    "config": { | REQUIRED
-        ...
-    }
     "overrides": {
         ...
     }
 }
 ```
-### Circle Config
+### `circle`
 ```json
 {
+    "shape": "circle"
     "radius": number or chunk, in pixels | default 16
     "distribution": random|even | default random
     "outline": boolean | default false
@@ -40,17 +41,19 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
     "direction": number or chunk, in radians | default 0
 }
 ```
-### Rectangle Config
+### `rectangle`
 ```json
 {
+    "shape": "rectangle"
     "width": number or chunk, in pixels | default 16
     "height": number or chunk, in pixels | default 16
     "outline": boolean | default false
 }
 ```
-### Line Config
+### `line`
 ```json
 {
+    "shape": "line"
     "length": number or chunk, in pixels | default 16
     "thickness": number or chunk, in pixels | default 16
     "distribution": random|even | default random
@@ -60,89 +63,87 @@ Emitters can spawn groups of particles over time in a variety of shapes. Emitter
     "direction": number or chunk, in radians | default 0
 }
 ```
-## Examples
-### `dandelion`
+## Examples `emitters.json`
 ```json
-{
-    "name": "dandelion",
-    "duration": 0.05,
-    "particles": [
-        {
-            "name": "dandelion_seed",
-            "count": 3,
-            "frequency": 0.05
-        },
-        {
-            "name": "dandelion_stem",
-            "count": 1,
-            "frequency": 0.05
-        }
-    ]
-}
-```
-### `fire_flower`
-```json
-{
-    "name": "fire_flower",
-    "duration": 1,
-    "particles": [
-        {
-            "name": "flame",
-            "count": 5,
-            "frequency": 0.05,
-            "shape": "circle",
-            "config": {
-                "radius": "(self.age > 0.5 and (1 - self.age) or self.age) * 128",
-                "distribution": "even",
+[
+    {
+        "name": "bubble_burst",
+        "particles": [
+            {
+                "name": "bubble_burst_pixel",
+                "count": 8,
+                "shape": "circle",
+                "radius": 6,
                 "outline": true,
-                "rotation": "self.age * 0.25"
+                "distribution": "even"
             }
-        }
-    ]
-}
-```
-### laser_emitter
-```json
-{
-    "name": "laser_emitter",
-    "duration": 4,
-    "particles": [
-        {
-            "name": "laser_center",
-            "count": 1,
-            "frequency": 99999
-        },
-        {
-            "name": "laser_line",
-            "count": 1,
-            "frequency": 99999
-        },
-        {
-            "name": "laser_circle",
-            "count": 25,
-            "frequency": 0.1,
-            "shape": "line",
-            "config": {
-                "length": 400,
-                "thickness": 4,
-                "motion": 128,
-                "direction": 0.75,
-                "rotation": "self.age * 0.125"
+        ]
+    },
+    {
+        "name": "rain_emitter",
+        "duration": 10,
+        "dy": -125,
+        "particles": [
+            {
+                "name": "raindrop",
+                "count": 8,
+                "shape": "rectangle",
+                "width": 400,
+                "height": 40,
+                "frequency": 0.25
             }
-        },
-        {
-            "name": "laser_triangle",
-            "count": 25,
-            "frequency": 0.1,
-            "shape": "line",
-            "config": {
-                "length": 400,
-                "thickness": 4,
-                "motion": 128,
-                "direction": 0.75,
-                "rotation": "self.age * 0.125"
+        ]
+    },
+    {
+        "name": "fire_emitter",
+        "duration": 1,
+        "particles": [
+            {
+                "name": "flame",
+                "count": 2,
+                "shape": "rectangle",
+                "width": 8,
+                "height": 8,
+                "frequency": 0.125
+            },
+            {
+                "name": "small_smoke",
+                "count": 2,
+                "shape": "rectangle",
+                "width": 8,
+                "height": 8,
+                "frequency": 0.125
             }
-        }
-    ]
-}
+        ]
+    },
+    {
+        "name": "portal",
+        "duration": 5,
+        "particles": [
+            {
+                "name": "portal_pixel",
+                "count": 32,
+                "shape": "circle",
+                "radius": 16,
+                "outline": true,
+                "motion": 24,
+                "direction": 0.5,
+                "frequency": 0.1
+            }
+        ]
+    },
+    {
+        "name": "dandelion_emitter",
+        "duration": 3,
+        "particles": [
+            {
+                "name": "dandelion",
+                "count": 4,
+                "shape": "rectangle",
+                "height": 64,
+                "frequency": 0.33
+            }
+        ]
+    }
+]
 ```
