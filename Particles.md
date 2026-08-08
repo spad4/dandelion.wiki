@@ -85,7 +85,12 @@ These are available to every shape, regardless of type.
     "rotation": number or chunk, in radians | default 0
 }
 ```
+## Documentation
+### Particle Fields
+### `name: string`
+The name of the particle. Used in `dandelion.Spawn()`, emitter shapes, and `create_on_death`. Valid names start with a lowercase letter, and must be alphanumeric + _. 
 
+The full validation pattern is: `^[a-z][a-z0-9_]+$`
 ## Example `particles.json`
 ```json
 [
