@@ -19,6 +19,7 @@
 These are available to every shape, regardless of type.
 ```json
 {
+    "type": pixel|text|circle|triangle|rectangle|line | REQUIRED
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
     "color": integer or chunk, gfx color constant | default gfx.COLOR_TRUE_WHITE
