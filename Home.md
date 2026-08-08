@@ -1,15 +1,21 @@
 ## General Usage
 Dandelion uses JSON to read custom particles. The only files that will be read are `data/dandelion/particles.json` and `data/dandelion/emitters.json`. Add to these to implement new particles.
 
-Particles and emitters can be spawned by running `dandelion.<particle_name>`, where particle name is identical to the one you provide in JSON. **Particle names are lowercase. Names will be converted to lowercase from JSON.**
+Particles and emitters can be spawned by running `dandelion.Spawn(<particle_name>, x, y)`, where particle name is identical to the one you provide in JSON. **Particle names are lowercase. Names will be converted to lowercase from JSON.**
 
-> [!CAUTION]
-> Writing invalid JSON will cause Usagi to crash on startup. Make sure your IDE supports JSON!
+## API Functions
+### `dandelion.Spawn(particle_name: string, x: number, y: number, vars?: table): table`
+Use anywhere. Creates a new particle or emitter at the provided `x, y` screen coordinates.
+Vars is an optional table which overrides the particle's properties. It can also be used to pass information to the environment used to run chunks.
+Returns a reference to the particle/emitter created.
 
-## Default Functions
-### `dandelion.Draw()`
-Placed in `_draw`. Emits particles from emitters and draws particles.
-### `dandelion.Debug()`
+### `dandelion.Kill(reference: table)`
+Use anywhere. Immediately removes the passed particle/emitter. References come from `dandelion.Spawn()`.
+
+### `dandelion.DrawExcept(... groups)`
+Use in `_draw`. Draws every particle, except ones that belong to any of the provided groups. What are particle groups?
+
+### `dandelion.Debug(dt: number)`
 Placed in `_draw`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
 ### `dandelion.Clear()`
 Run anywhere. Removes all emitters and particles.
