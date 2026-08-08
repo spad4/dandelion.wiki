@@ -21,7 +21,7 @@ These are available to every shape, regardless of type.
 {
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
-    "color": number or chunk, gfx color constant | default gfx.COLOR_TRUE_WHITE
+    "color": integer or chunk, gfx color constant | default gfx.COLOR_TRUE_WHITE
     "alpha": number or chunk, in range 0-1 | default 1
 }
 ```
