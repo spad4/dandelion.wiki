@@ -82,7 +82,7 @@ These are available to every shape, regardless of type.
 }
 ```
 
-### Emitter
+## Emitter
 ```json
 {
     "name": string | REQUIRED
