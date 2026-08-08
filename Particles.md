@@ -44,7 +44,7 @@ These are available to every shape, regardless of type.
     "shadow": number or chunk, gfx color constant | default nil
     "rotation": number or chunk, in radians | default 0
     "scale": number or chunk | default 1
-    "align": "left|center|right" | default "left"
+    "align": left|center|right | default "left"
 }
 ```
 ### `circle`
