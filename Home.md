@@ -3,6 +3,9 @@ Dandelion uses JSON to read custom particles. The only files that will be read a
 
 Particles and emitters can be spawned by running `dandelion.Spawn(<particle_name>, x, y)`, where particle name is identical to the one you provide in JSON. **Particle names are lowercase. Names will be converted to lowercase from JSON.**
 
+> [!NOTE]
+> One of `dandelion.DrawExcept` or `dandelion.DrawGroups` must run each frame for particle to be emitted. Particles are NOT emitted by default!
+
 ## API Functions
 ### `dandelion.Spawn(particle_name: string, x: number, y: number, vars?: table): table`
 Use anywhere. Creates a new particle or emitter at the provided `x, y` screen coordinates.
@@ -12,13 +15,33 @@ Returns a reference to the particle/emitter created.
 ### `dandelion.Kill(reference: table)`
 Use anywhere. Immediately removes the passed particle/emitter. References come from `dandelion.Spawn()`.
 
-### `dandelion.DrawExcept(... groups)`
-Use in `_draw`. Draws every particle, except ones that belong to any of the provided groups. What are particle groups?
+### `dandelion.DrawExcept(...groups)`
+Use in `_draw`. Draws every particle, except ones that belong to any of the passed groups. If no groups are passed, every particle is drawn. What are particle groups?
+
+### `dandelion.DrawGroups(...groups)`
+Use in `_draw`. Draws every particle which belongs to any of the passed groups. If no groups are passed, nothing is drawn.
+
+### `dandelion.ClearAll()`
+Use anywhere. Removes all particles and emitters.
+
+### `dandelion.ClearEmitters()`
+Use anywhere. Removes all emitters.
+
+### `dandelion.ClearParticles()`
+Use anywhere. Removes all particles.
+
+### `dandelion.ClearGroups(...groups)`
+Use anywhere. Removes all particles which belong to any of the passed groups. If no groups are passed, no particles are removed.
+
+### `dandelion.Particles()`
+Returns a table of the names of all available particles.
+
+### `dandelion.Emitters()`
+Returns a table of the names of all available emitters.
 
 ### `dandelion.Debug(dt: number)`
 Placed in `_draw`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
-### `dandelion.Clear()`
-Run anywhere. Removes all emitters and particles.
+
 ## What's in a chunk?
 Dandelion allows some values to be replaced with chunks (i.e. an expression which must be evaluated). **Fields that allow chunks will be labeled in cheat sheets. Fields that do not allow chunks cannot receive chunks, and will throw an error if one is provided. A chunk **must** return the same value as the one the field expects.**
 Chunks run in the global environment; they only have access to global variables, not local ones. This means that libraries like `math` and `util` are available to use, but variables initialized using the `local` keyword will not be.
