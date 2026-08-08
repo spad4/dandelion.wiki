@@ -132,7 +132,7 @@ The distance from the center of the equilateral triangle to one of its corners.
 ### `rotation`
 `number or chunk, in radians | default 0`
 
-Rotation of the triangle, in radians. A triangle with `"rotation": 0` is pointing up.
+Rotation of the triangle, in radians. A triangle with `"rotation": 0` is pointing up. If `rotate_shapes` is `true`, then this value is added to the particle's rotation.
 
 #### `hollow`
 `boolean | default false`
@@ -157,7 +157,7 @@ If present, the rectangle will be hollow. The outline is drawn using four `gfx.l
 ### `rotation`
 `number or chunk, in radians | default 0`
 
-Rotates the rectangle.
+Rotates the rectangle. If `rotate_shapes` is `true`, then this value is added to the particle's rotation.
 
 ## `line`
 ### `length`
@@ -178,5 +178,5 @@ Moves the pivot of the line from one end to its center. A line with `"centered":
 ### `rotation`
 `number or chunk, in radians | default 0`
 
-Rotates the line around its pivot. If `centered` is `false`, then the line rotates around its left end. If `centered` is `true`, the line rotates around its center.
+Rotates the line around its pivot. If `centered` is `false`, then the line rotates around its left end. If `centered` is `true`, the line rotates around its center. If `rotate_shapes` is `true`, then this value is added to the particle's rotation.
 
