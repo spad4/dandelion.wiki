@@ -19,9 +19,10 @@
 These are available to every shape, regardless of type.
 ```json
 {
+    "type": pixel|text|circle|triangle|rectangle|line | REQUIRED
     "dx": number or chunk, in pixels | default 0
     "dy": number or chunk, in pixels | default 0
-    "color": number or chunk, gfx color constant | default gfx.COLOR_TRUE_WHITE
+    "color": integer or chunk, gfx color constant | default gfx.COLOR_TRUE_WHITE
     "alpha": number or chunk, in range 0-1 | default 1
 }
 ```
@@ -39,6 +40,7 @@ These are available to every shape, regardless of type.
     "type": "text"
     "text": string or chunk | default '.'
     "shadow": number or chunk, gfx color constant | default nil
+    "outline": integer or chunk, color constant | default nil
     "rotation": number or chunk, in radians | default 0
     "scale": number or chunk | default 1
     "align": left|center|right | default "left"
