@@ -1,7 +1,14 @@
+## About
+Dandelion provides ease of access to two basic components: particles and emitters.
+
+A `particle` is a composition of shapes which wrap or expand on existing `gfx` API functions. All shapes (`px`, `tri`, `rect`, `circ`, `line`, and `text`) are supported. Some provide additional functionality (such as rotatable rectangles, or text shadow). Particles can be animated by providing chunks in place of values. [More on that here.](https://github.com/spad4/dandelion/wiki/Home/#whats-in-a-chunk)
+
+An `emitter` is an invisible, continuous source of particles. Emitters are also composed of shapes (like circle or rectangle): each shape defines an area where a certain particle may spawn. The rate at which each shape creates particles can be controlled, as well as how many are created each time the shape tries to spawn some. Emitters also support chunks, so the shape it spawns particles in can change over time.
+
 ## General Usage
 Dandelion uses JSON to read custom particles. The only files that will be read are `data/dandelion/particles.json` and `data/dandelion/emitters.json`. Add to these to implement new particles.
 
-Particles and emitters can be spawned by running `dandelion.Spawn(<particle_name>, x, y)`, where particle name is identical to the one you provide in JSON. **Particle names are lowercase. Names will be converted to lowercase from JSON.**
+Particles and emitters can be spawned by running `dandelion.Spawn(<particle_name>, x, y)`, where particle name is identical to the one you provide in JSON.
 
 > [!NOTE]
 > One of `dandelion.DrawExcept` or `dandelion.DrawGroups` must run each frame for particle to be emitted. Particles are NOT emitted by default! Multiple calls to either of these functions will emit particles more than once per frame.
