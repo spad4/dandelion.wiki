@@ -7,8 +7,7 @@ Add new particles in `data/dandelion/particles.json`
 ### `name`
 `string | REQUIRED`
 
-The name of the particle. Used in `dandelion.Spawn()`, emitter shapes, and `create_on_death`. Valid names start with a lowercase letter, and must be alphanumeric + _. 
-
+The name of the particle. Used in `dandelion.Spawn()`, emitter shapes, and `create_on_death`. Names are alphanumeric + `_.-`.
 The full validation pattern is: `^[a-zA-Z0-9_.-]+$`
 
 ### `shapes`
