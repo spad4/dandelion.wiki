@@ -55,7 +55,7 @@ Chunks run in the global environment; they only have access to global variables,
 
 Chunks receive an additional table, `self`, which is a reference to the particle/emitter. This table has several special fields intended for use in chunks:
 - `self.born` - `usagi.elapsed` timestamp taken when the object was created
-- `self.duration` - how many seconds until the object dies
+- `self.duration` - how many seconds from `self.born` the object will last
 - `self.age` - seconds the object has been alive
 - `self.random_1` - a random number in the range [0, 1), generated using `math.random()`
 - `self.random_2` - unique random number [0, 1)
