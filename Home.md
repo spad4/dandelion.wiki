@@ -50,11 +50,19 @@ Returns a table of the names of all available emitters.
 Placed in `_draw`. Displays the number of emitters, the size of the particle cache, the number of living particles, and an FPS counter with a bar graph.
 
 ## What's in a chunk?
-Dandelion allows some values to be replaced with chunks (i.e. an expression which must be evaluated). **Fields that allow chunks will be labeled in cheat sheets. Fields that do not allow chunks cannot receive chunks, and will throw an error if one is provided. A chunk **must** return the same value as the one the field expects.**
-Chunks run in the global environment; they only have access to global variables, not local ones. This means that libraries like `math` and `util` are available to use, but variables initialized using the `local` keyword will not be.
+Dandelion allows some values to be replaced with chunks (i.e. an expression which must be evaluated). **Fields that allow chunks will be labeled in cheat sheets. Fields that do not allow chunks cannot receive chunks, and will throw an error if one is provided. A chunk must return the same value as the one the field expects.**
+Chunks run in the global environment; they only have access to global variables, not local ones. This means that libraries like `math` and `util` are available to use, but variables initialized using the `local` keyword will not be. If you define global variables in `main.lua`, they will be available.
 
- An additional table is passed to expressions, `self`, which is a reference to the table that represents the particle or emitter. For example, `self.age` will evaluate to the number of seconds since the particle was created. Particles may also have a second reference passed to them, `emit`, which is a reference to the emitter that created that particle. Particles do not have to created by an emitter, so always include an alternative when checking an emit field (ex. `emit.age or 1`).
+Chunks receive an additional table, `self`, which is a reference to the particle/emitter. This table has several special fields intended for use in chunks:
+- `self.born` - `usagi.elapsed` timestamp taken when the object was created
+- `self.duration` - how many seconds until the object dies
+- `self.age` - seconds the object has been alive
+- `self.random_1` - a random number in the range [0, 1), generated using `math.random()`
+- `self.random_2` - unique random number [0, 1)
+- `self.random_3` - unique random number [0, 1)
+- `self.random_4` - unique random number [0, 1)
 
+Particles are also provided with a reference to the emitter which created them, `emit`. Any `vars` passed to an emitter via `dandelion.Spawn(name, x, y, vars)` will be available to any particle created by that emitter. Remember that particles do not have to created by an emitter, so always include an alternative when checking an emit field (ex. `emit.age or 1`).
 
 > [!NOTE]
 > This DOES mean that you can call functions from ANY object available from the global environment. Putting `usagi.quit()` in one of your chunks will quit the game when that particle is rendered.
