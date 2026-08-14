@@ -5,7 +5,7 @@ A `particle` is a composition of shapes which wrap or expand on existing `gfx` A
 
 An `emitter` is an invisible, continuous source of particles. Emitters are also composed of shapes (like circle or rectangle): each shape defines an area where a certain particle may spawn. The rate at which each shape creates particles can be controlled, as well as how many are created each time the shape tries to spawn some. Emitters also support chunks, so the shape it spawns particles in can change over time.
 
-This repository can be cloned to use as a playground. See playground features.
+This repository acts as a playground for designing particles. [See controls here.](https://github.com/spad4/dandelion/wiki/Playground)
 
 ## General Usage
 Dandelion uses JSON to read custom particles. The only files that will be read are `data/dandelion/particles.json` and `data/dandelion/emitters.json`. Add to these to implement new particles.
