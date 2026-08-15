@@ -3,6 +3,48 @@
 ```json
 [
     {
+        "name": "laser_core",
+        "duration": 4,
+        "shapes": [
+            {
+                "type": "circle",
+                "radius": 16,
+                "color": "gfx.COLOR_RED"
+            },
+            {
+                "type": "line",
+                "thickness": 32,
+                "length": 500,
+                "color": "gfx.COLOR_RED",
+                "rotation": "self.age * 0.125"
+            }
+        ]
+    },
+    {
+        "name": "laser_triangle",
+        "duration": 0.4,
+        "shapes": [
+            {
+                "type": "triangle",
+                "color": "gfx.COLOR_RED",
+                "size": "(9 + self.random_2 * 9) * (1 - self.age / self.duration)",
+                "rotation": "self.age * 4 - (self.random_1 * 4)"
+            }
+        ]
+    },
+    {
+        "name": "laser_circle",
+        "duration": 0.6,
+        "shapes": [
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_RED",
+                "radius": "(3 + self.random_2 * 6) * (1 - self.age / self.duration)",
+                "rotation": "self.age * 4 - (self.random_1 * 4)"
+            }
+        ]
+    },
+    {
         "name": "bubble",
         "duration": "self.random_1 * 2 + 1",
         "dy": "self.age * -(self.random_3 * 4 + 4)",
@@ -80,7 +122,7 @@
             {
                 "type": "triangle",
                 "size": "(1 - self.age / self.duration) * (self.random_4 * 4 + 4)",
-                "rotation": "self.age",
+                "rotation": "self.age + self.random_1",
                 "color": "self.age > 0.25 and gfx.COLOR_RED or (self.age > 0.1 and gfx.COLOR_ORANGE or gfx.COLOR_YELLOW)"
             }
         ]
@@ -117,11 +159,11 @@
         "shapes": [
             {
                 "type": "text",
-                "text": "math.floor(self.random_4 * 9 + 1)",
+                "text": "math.floor(self.random_4 * 99 + 1)",
                 "align": "center",
-                "scale": "self.age < 0.25 and 1 or (1 - (self.age - 0.25) / (self.duration - 0.25))",
-                "alpha": "self.age < 0.25 and 1 or (1 - (self.age - 0.25) / (self.duration - 0.25))",
+                "scale": "2 * (self.age < 0.25 and 1 or (1 - (self.age - 0.25) / (self.duration - 0.25)))",
                 "color": "gfx.COLOR_RED",
+                "rotation": "self.age * (self.random_4 * 0.25 + 0.1) * (self.random_2 > 0.5 and 1 or -1)",
                 "outline": "gfx.COLOR_DARK_PURPLE"
             }
         ]
@@ -136,7 +178,7 @@
                 "text": "'+'..math.floor(self.random_4 * 39 + 10)..'XP'",
                 "align": "center",
                 "color": "(self.age % 0.15) > 0.075 and gfx.COLOR_YELLOW or gfx.COLOR_WHITE",
-                "outline": "(self.age % 0.15) > 0.075 and gfx.COLOR_BROWN or gfx.COLOR_DARK_GRAY"
+                "outline": "(self.age % 0.15) > 0.075 and gfx.COLOR_BROWN or gfx.COLOR_DARK_PURPLE"
             }
         ]
     },
@@ -173,6 +215,86 @@
                 "color": "gfx.COLOR_WHITE",
                 "length": 7,
                 "centered": true
+            }
+        ]
+    },
+    {
+        "name": "daisy",
+        "dx": "math.log(15 * self.age + 1) * (self.random_1 * 5 + 5) * util.sign(self.random_3 - 0.5)",
+        "dy": "math.log(15 * self.age + 1) * (self.random_2 * 5 + 5) * util.sign(self.random_4 - 0.5)",
+        "rotation": "self.age * (self.random_1 * 0.25 + 0.25) * util.sign(self.random_4 - 0.5)",
+        "shapes": [
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_LIGHT_GRAY",
+                "radius": 2,
+                "dx": 4,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_LIGHT_GRAY",
+                "radius": 2,
+                "dy": -4,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_LIGHT_GRAY",
+                "radius": 2,
+                "dx": -4,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_LIGHT_GRAY",
+                "radius": 2,
+                "dy": 4,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_WHITE",
+                "radius": 2,
+                "dx": 3,
+                "dy": 3,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_WHITE",
+                "radius": 2,
+                "dx": 3,
+                "dy": -3,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_WHITE",
+                "radius": 2,
+                "dx": -3,
+                "dy": 3,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_WHITE",
+                "radius": 2,
+                "dx": -3,
+                "dy": -3,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_ORANGE",
+                "radius": 3,
+                "alpha": "1 - self.age / self.duration"
+            },
+            {
+                "type": "circle",
+                "color": "gfx.COLOR_YELLOW",
+                "radius": 3,
+                "alpha": "0.5 * (1 - self.age / self.duration)"
             }
         ]
     }
