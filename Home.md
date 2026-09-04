@@ -13,7 +13,7 @@ Dandelion uses JSON to read custom particles. The only files that will be read a
 Particles and emitters can be spawned by running `dandelion.Spawn(<particle_name>, x, y)`, where particle name is identical to the one you provide in JSON.
 
 > [!NOTE]
-> One of `dandelion.DrawExcept` or `dandelion.DrawGroups` must run each frame for particle to be emitted. Particles are NOT emitted by default! Multiple calls to either of these functions will emit particles more than once per frame.
+> One of `dandelion.DrawExcept` or `dandelion.DrawGroups` must run each frame for particle to be emitted. Particles are NOT emitted by default! Multiple calls to either of these functions will NOT emit particles more than once per frame- call them as many times as you like.
 
 ## API Functions
 ### `dandelion.Spawn(particle_name: string, x: number, y: number, vars?: table): table`
