@@ -84,7 +84,7 @@ The `pixel` shape has no special fields.
 ### `text`
 `string or chunk | default '.'`
 
-The text to write. Note that the final value must reflect that would be an acceptable argument for `print()`. `"text": "stuff"` WILL cause an error, because `print(stuff)` would throw an error if `stuff` is not defined. The correct format is `"text": "'stuff'"`. Chunks which return numbers don't need quotes, as numbers can be passed to `print()` just fine.
+The text to write. Note that the final value must be something that would be an acceptable argument for `print()`. `"text": "stuff"` WILL cause an error, because `print(stuff)` would throw an error if `stuff` is not defined. The correct format is `"text": "'stuff'"`. Chunks which return numbers don't need quotes, as numbers can be passed to `print()` just fine.
 
 ### `rotation`
 `number or chunk, in radians | default 0`
